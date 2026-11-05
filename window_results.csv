@@ -1,0 +1,4 @@
+Method,Windows detected,Delay per window (min),False alarms (outside windows)
+Threshold (3-sigma),2/2,"[500, 500]",3
+Isolation Forest,2/2,"[500, 500]",12
+K-Means,2/2,"[435, 500]",9

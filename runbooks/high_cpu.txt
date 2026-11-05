@@ -1,0 +1,1 @@
+High CPU runbook. Symptoms: CPU utilization spike above normal baseline. Steps: 1) Check top processes. 2) Identify runaway job. 3) Scale out replicas. 4) If CPU stays high for 10 minutes, restart the service (requires human approval).

@@ -1,0 +1,1 @@
+Error rate spike runbook. Symptoms: error rate above 5 percent. Steps: 1) Check recent deploys. 2) Inspect application logs for stack traces. 3) Roll back if errors began after deploy. 4) Create a P1 ticket.

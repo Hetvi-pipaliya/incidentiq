@@ -1,0 +1,1 @@
+Memory leak runbook. Symptoms: memory steadily above 85 percent. Steps: 1) Capture heap dump. 2) Check recent deployments. 3) Roll back last release if leak confirmed. 4) Restart service after approval.

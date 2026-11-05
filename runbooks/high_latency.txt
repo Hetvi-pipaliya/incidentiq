@@ -1,0 +1,1 @@
+High latency runbook. Symptoms: latency above 400 ms. Steps: 1) Check database slow queries. 2) Check downstream API health. 3) Enable cache. 4) Escalate to on-call engineer if unresolved in 15 minutes.
