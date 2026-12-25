@@ -1,0 +1,4 @@
+.env
+.git
+audit.log
+__pycache__

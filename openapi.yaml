@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: IncidentIQ Triage API
+  version: 1.0.0
+servers:
+  - url: https://REPLACE_WITH_YOUR_CLOUD_RUN_URL
+security:
+  - ApiKeyAuth: []
+paths:
+  /triage:
+    post:
+      operationId: triageIncident
+      summary: Suggest a runbook fix for an IT incident
+      description: Use this for any IT incident. Returns a suggested runbook step for a support engineer to review.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [description]
+              properties:
+                description:
+                  type: string
+                  minLength: 5
+                  maxLength: 1000
+                  description: The incident in plain English
+      responses:
+        "200":
+          description: Triage result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string, enum: [suggested, no_runbook, blocked]}
+                  suggestion: {type: string, nullable: true}
+                  runbook: {type: string, nullable: true}
+                  score: {type: number, nullable: true}
+                  nlu:
+                    type: object
+                    nullable: true
+                    properties:
+                      status: {type: string}
+                      keywords: {type: array, items: {type: string}}
+                      entities: {type: array, items: {type: string}}
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key

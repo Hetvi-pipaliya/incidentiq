@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+fastembed
+numpy
+requests
+python-dotenv
